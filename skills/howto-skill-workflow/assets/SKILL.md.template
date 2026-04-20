@@ -1,0 +1,99 @@
+---
+name: <!-- FILL_IN: skill-name -->
+description: "<!-- FILL_IN: WHAT/WHEN/DO NOT/Guarantee, ≤350 chars -->"
+compatibility: claude-code, opencode
+metadata:
+  version: "<!-- FILL_IN: semver -->"
+---
+# <!-- FILL_IN: Skill Title -->
+## 1. Mode & Protocol
+**MODE:** AUSTERE REFERENCE (Diataxis)
+**ROLE:** <!-- FILL_IN: role -->
+**CONSTRAINT:** <!-- FILL_IN: thin FCIS shell constraint -->
+
+*** PROCESS GATE — MANDATORY BEFORE ANY EDIT ***
+BEFORE touching any file: (1) BRAINSTORM — diverge approaches, converge. (2) BIG-FISH CHECK — "Does this improve output quality?" IF answer is "it just passes gates" → STOP.
+*** END PROCESS GATE ***
+
+---
+## 2. Global Invariants
+MUST enforce on every execution. NEVER skip.
+| Invariant | Rule |
+| :-------- | :--- |
+| <!-- FILL_IN: name --> | <!-- FILL_IN: rule --> |
+---
+## 3. Decision Matrix
+Locate matching row. Load ALL files in Artifacts column.
+| User Intent | Action | Complexity/Risk | Artifacts |
+| :---------- | :----- | :-------------- | :-------- |
+| <!-- FILL_IN: intent --> | <!-- FILL_IN: action --> | <!-- FILL_IN: risk --> | <!-- FILL_IN: refs --> |
+| General file editing | **STOP** — Redirect to general tools | — | — |
+
+### Reference Loading (REMOVE if references/ has <3 files)
+
+**MANDATORY: Before answering, match the user's task to a cluster below, then `Read` ALL files listed.**
+
+#### Verification Gate (REQUIRED)
+
+After each `Read`, extract `uid:` from YAML frontmatter (first 5 lines). Match against UID inventory in AGENTS.md.
+MISMATCH → STOP → re-read. Still fails → report to user. Do NOT proceed with stale references.
+
+#### Citation Requirement (REQUIRED for architecture/design skills)
+
+Every architectural decision MUST cite the specific H2/H3 heading from the reference file.
+Example: `Use Problem Details for error responses (→ error-format.md § RFC 9457).`
+
+#### Task Clusters
+
+```xml
+<routing_matrix>
+  <!-- FILL_IN: Group references by user task. Each cluster lists ALL files needed for that task. -->
+  <!-- Example:
+  <cluster task="Define API endpoints">
+    <file>endpoint-schema.md</file>
+    <file>error-format.md</file>
+  </cluster>
+  <cluster task="Configure middleware">
+    <file>middleware-order.md</file>
+    <file>rate-limits.md</file>
+  </cluster>
+  -->
+</routing_matrix>
+```
+
+#### Resolution Rules
+
+- One task → `Read` ALL files in that cluster (parallel reads encouraged)
+- Two tasks → merge both clusters, deduplicate filenames
+- No match → answer from SKILL.md body only
+- NEVER load reference files not in the matched cluster(s)
+
+### Execution Protocol
+1. **<!-- FILL_IN: step -->:** <!-- FILL_IN: description -->
+2. **Validate:** Run `validate_skill.py` (auto-chained unless --skip-validation).
+---
+## 4. Contrastive Exemplars
+### ✅ CORRECT: <!-- FILL_IN: title -->
+| Phase | Content |
+| :---- | :------ |
+| Trigger | <!-- FILL_IN: scenario --> |
+| Action | <!-- FILL_IN: structure --> |
+| Result | <!-- FILL_IN: outcome --> |
+### ❌ FAIL: <!-- FILL_IN: title -->
+| Phase | Content |
+| :---- | :------ |
+| Trigger | <!-- FILL_IN: failure trigger --> |
+| Action | <!-- FILL_IN: anti-pattern --> |
+| Result | <!-- FILL_IN: consequence --> |
+---
+## 5. Anti-Patterns
+| Pattern | Status | Reason |
+| :------ | :----- | :----- |
+| <!-- FILL_IN: anti-pattern --> | FORBIDDEN | <!-- FILL_IN: reason --> |
+
+*** RUNTIME CONTRACT — RECENCY ENFORCEMENT ***
+BEFORE generating final output, verify:
+1. DID YOU BRAINSTORM? IF no divergent approaches → STOP.
+2. DID YOU APPLY BIG-FISH LENS? IF changes only fix gates → STOP.
+3. Run validate_skill.py. Output MUST include gates_passed.
+*** END RUNTIME CONTRACT ***
