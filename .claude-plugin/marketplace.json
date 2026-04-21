@@ -1,0 +1,23 @@
+{
+  "name": "substrate-skills",
+  "owner": {
+    "name": "Parity Technologies",
+    "email": "admin@parity.io"
+  },
+  "metadata": {
+    "description": "Claude Code skills for Substrate/Polkadot SDK development",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "substrate-skills",
+      "description": "Skills for Substrate/Polkadot SDK development — FRAME pallet best practices, skill authoring workflows, and more.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/frame-pallet-guide",
+        "./skills/howto-skill-workflow"
+      ]
+    }
+  ]
+}
